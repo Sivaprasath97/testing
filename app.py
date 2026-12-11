@@ -95,6 +95,9 @@ def create_app(users_collection=None):
     return app
 
 
+# Module-level app for WSGI hosts such as Vercel.
+app = create_app()
+
+
 if __name__ == "__main__":
-    application = create_app()
-    application.run(debug=True, host="127.0.0.1", port=5000)
+    app.run(debug=True, host="127.0.0.1", port=5000)
